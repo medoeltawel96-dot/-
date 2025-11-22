@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>بيانات العاملين بالكافتيريا - مجمع الاسكندريه</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ملف الـ CSS -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Firebase v8 -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-analytics.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+</head>
+<body>
+  <div class="container">
+    <!-- العنوان الرئيسي + العنوان الفرعي -->
+    <h1 class="main-title">بيانات العاملين بالكافتيريا</h1>
+    <p class="subtitle">مجمع الاسكندريه</p>
+
+    <!-- شاشة تسجيل الدخول -->
+    <div id="login-section" class="card">
+      <h2>تسجيل الدخول</h2>
+      <div class="form-group">
+        <label for="username">اسم المستخدم</label>
+        <input type="text" id="username" placeholder="مثال: Waleed">
+      </div>
+      <div class="form-group">
+        <label for="password">كلمة المرور</label>
+        <input type="password" id="password" placeholder="••••••">
+      </div>
+      <button id="login-btn" class="btn primary">دخول</button>
+      <p id="login-error" class="error-msg"></p>
+    </div>
+
+    <!-- شاشة التطبيق بعد الدخول -->
+    <div id="app-section" class="hidden">
+      <div class="top-bar">
+        <div>
+          <span id="welcome-text"></span>
+          <span id="role-text" class="role-badge"></span>
+        </div>
+        <button id="logout-btn" class="btn danger">تسجيل الخروج</button>
+      </div>
+
+      <!-- جزء الإدمن فقط (إضافة/تعديل/حذف) -->
+      <div id="admin-section" class="card hidden">
+        <h2>إضافة / تعديل بيانات</h2>
+        <form id="record-form">
+          <input type="hidden" id="record-id">
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fullName">الاسم</label>
+              <input type="text" id="fullName" required>
+            </div>
+            <div class="form-group">
+              <label for="nationalId">الرقم القومي</label>
+              <input type="text" id="nationalId" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <!-- رقم السيارة اختياري -->
+              <label for="carNumber">رقم السيارة (اختياري)</label>
+              <input type="text" id="carNumber">
+            </div>
+            <div class="form-group">
+              <!-- رقم الهاتف اختياري -->
+              <label for="phoneNumber">رقم الهاتف (اختياري)</label>
+              <input type="text" id="phoneNumber">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="workplace">مكان العمل</label>
+              <input type="text" id="workplace" required>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn primary" id="save-btn">حفظ</button>
+            <button type="button" class="btn secondary hidden" id="cancel-edit-btn">إلغاء التعديل</button>
+          </div>
+
+          <p id="form-message" class="info-msg"></p>
+        </form>
+      </div>
+
+      <!-- البحث والجدول + تصدير إكسل -->
+      <div class="card">
+        <div class="table-header">
+          <div class="form-group search-group">
+            <label for="search-input">بحث (بالاسم، الرقم القومي، السيارة، الهاتف، مكان العمل)</label>
+            <input type="text" id="search-input" placeholder="اكتب للبحث...">
+          </div>
+          <button id="export-btn" class="btn secondary">تصدير إلى Excel</button>
+        </div>
+
+        <div class="table-wrapper">
+          <table id="records-table">
+            <thead>
+              <tr>
+                <th>الاسم</th>
+                <th>الرقم القومي</th>
+                <th>رقم السيارة</th>
+                <th>رقم الهاتف</th>
+                <th>مكان العمل</th>
+                <th>تاريخ الإنشاء</th>
+                <th class="admin-only">إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="records-tbody">
+              <!-- الصفوف هتتعمل ديناميك من JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- الفوتر في آخر الصفحة -->
+  <footer class="page-footer">
+    <span class="footer-line">المنشئ/مروان رضوان</span>
+    <span class="footer-line">تحت اشراف مدير الموقع- سياده الرائد/وليد</span>
+  </footer>
+
+  <!-- ملف الـ JS -->
+  <script src="app.js"></script>
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>

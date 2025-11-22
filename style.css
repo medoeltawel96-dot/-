@@ -1,0 +1,302 @@
+* {
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* خلفية داكنة مودرن */
+body {
+  margin: 0;
+  padding: 0;
+  direction: rtl;
+  background: radial-gradient(circle at top, #1f2933 0, #020617 45%, #020617 100%);
+}
+
+/* العنوان الرئيسي + الفرعي في أعلى الصفحة */
+.main-title {
+  text-align: center;
+  margin-bottom: 4px;
+  color: #e5e7eb;
+}
+
+.subtitle {
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 20px auto;
+  padding: 0 10px;
+}
+
+/* الشكل العام للكروت (لوحة التحكم والجدول) */
+.card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.25);
+}
+
+/* ====== كارت تسجيل الدخول – Dark / مودرن ====== */
+#login-section.card {
+  max-width: 420px;
+  margin: 0 auto 24px;
+  background: radial-gradient(circle at top left, #0f172a 0, #020617 55%, #020617 100%);
+  border: 1px solid #1f2937;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.85);
+  color: #e5e7eb;
+}
+
+#login-section h2 {
+  margin-top: 0;
+  margin-bottom: 14px;
+  font-size: 20px;
+  color: #f9fafb;
+}
+
+/* لابيلات الحقول في تسجيل الدخول */
+#login-section .form-group label {
+  color: #e5e7eb;
+}
+
+/* الحقول في تسجيل الدخول – داكنة */
+#login-section input {
+  background: #020617;
+  border: 1px solid #334155;
+  color: #e5e7eb;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+#login-section input::placeholder {
+  color: #6b7280;
+}
+
+#login-section input:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.7);
+  background: #020617;
+}
+
+/* زر الدخول – مودرن بعرض الكارت */
+#login-section .btn.primary {
+  width: 100%;
+  margin-top: 4px;
+  background: linear-gradient(135deg, #6366f1, #3b82f6);
+  color: #f9fafb;
+  box-shadow: 0 12px 30px rgba(59, 130, 246, 0.55);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+
+#login-section .btn.primary:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+  box-shadow: 0 16px 40px rgba(59, 130, 246, 0.7);
+}
+
+/* رسالة الخطأ تحت اللوجين */
+#login-section .error-msg {
+  margin-top: 10px;
+}
+
+/* العناصر العامة للـ form */
+.form-group {
+  margin-bottom: 12px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 14px;
+  color: #374151;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  font-size: 14px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.3);
+}
+
+/* الفورم في لوحة التحكم */
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.form-row .form-group {
+  flex: 1;
+  min-width: 220px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.btn {
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.btn.primary {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.btn.secondary {
+  background: #e5e7eb;
+  color: #111827;
+}
+
+.btn.danger {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.btn.small {
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.error-msg {
+  color: #b91c1c;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.info-msg {
+  color: #065f46;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.role-badge {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: #e5e7eb;
+  color: #374151;
+}
+
+/* جدول البيانات */
+.table-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 10px;
+}
+
+.search-group {
+  flex: 1;
+}
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+thead {
+  background: #f9fafb;
+}
+
+th, td {
+  border: 1px solid #e5e7eb;
+  padding: 6px 8px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+th {
+  font-weight: 600;
+  color: #374151;
+}
+
+tr:nth-child(even) {
+  background: #f9fafb;
+}
+
+.admin-actions {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+}
+
+/* فوتر الصفحة */
+.page-footer {
+  text-align: center;
+  font-size: 12px;
+  color: #9ca3af;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+.footer-line {
+  display: block;
+}
+
+/* موبايل */
+@media (max-width: 600px) {
+  .card {
+    padding: 12px 14px;
+  }
+
+  .main-title {
+    font-size: 20px;
+  }
+
+  .subtitle {
+    font-size: 12px;
+  }
+
+  .form-row {
+    flex-direction: column;
+  }
+
+  th, td {
+    font-size: 12px;
+  }
+}
